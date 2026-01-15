@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SDLC 3-2-1 Learning Activity</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f9f9f9;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #e3f2fd;
+    }
+
+    .instruction {
+      background: #fff3cd;
+      padding: 15px;
+      margin-bottom: 30px;
+      border-left: 5px solid #ffc107;
+    }
+
+    .drag-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .drag-item {
+      padding: 8px 12px;
+      background-color: #90caf9;
+      cursor: grab;
+      border-radius: 5px;
+    }
+
+    .drop-zone {
+      min-height: 80px;
+      padding: 10px;
+      background-color: #ffffff;
+      border: 2px dashed #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<h1>SDLC Learning Innovation</h1>
+
+<!-- INSTRUCTION -->
+<div class="instruction">
+  <h2>📌 3-2-1 Memorisation Method</h2>
+  <ol>
+    <li><b>Read</b> the keywords with their SDLC phase <b>3 times</b>.</li>
+    <li><b>Say</b> the keywords aloud <b>2 times</b> without looking.</li>
+    <li><b>Write</b> the keywords <b>1 time</b> from memory.</li>
+  </ol>
+  <p><b>Repeat this 3-2-1 method THREE (3) times</b> before continuing to the activity below.</p>
+</div>
+
+<!-- KEYWORD TABLE -->
+<h2>SDLC Phases & Keywords</h2>
+<table>
+  <tr>
+    <th>SDLC Phase</th>
+    <th>Keywords</th>
+  </tr>
+  <tr>
+    <td>Planning</td>
+    <td>
+      Review project requests<br>
+      Prioritise project requests<br>
+      Allocate resources<br>
+      Form project team
+    </td>
+  </tr>
+  <tr>
+    <td>Analysis</td>
+    <td>
+      Study current system<br>
+      Determine user requirements<br>
+      Feasibility study<br>
+      Recommend solution
+    </td>
+  </tr>
+  <tr>
+    <td>Design</td>
+    <td>
+      Interface design<br>
+      Flowchart<br>
+      Pseudocode<br>
+      Prototype
+    </td>
+  </tr>
+  <tr>
+    <td>Implementation</td>
+    <td>
+      Develop programs<br>
+      Testing<br>
+      Train users<br>
+      System conversion
+    </td>
+  </tr>
+  <tr>
+    <td>Support & Security</td>
+    <td>
+      Maintenance<br>
+      Monitor performance<br>
+      Security assessment
+    </td>
+  </tr>
+</table>
+
+<!-- DRAG & DROP -->
+<h2>🧠 Classification Activity</h2>
+<p>Drag each keyword to the correct SDLC phase.</p>
+
+<div class="drag-container" id="keywords">
+  <div class="drag-item" draggable="true">Allocate resources</div>
+  <div class="drag-item" draggable="true">Feasibility study</div>
+  <div class="drag-item" draggable="true">Prototype</div>
+  <div class="drag-item" draggable="true">Testing</div>
+  <div class="drag-item" draggable="true">Maintenance</div>
+  <div class="drag-item" draggable="true">Train users</div>
+  <div class="drag-item" draggable="true">Study current system</div>
+  <div class="drag-item" draggable="true">Interface design</div>
+</div>
+
+<table>
+  <tr>
+    <th>Planning</th>
+    <th>Analysis</th>
+    <th>Design</th>
+    <th>Implementation</th>
+    <th>Support & Security</th>
+  </tr>
+  <tr>
+    <td class="drop-zone"></td>
+    <td class="drop-zone"></td>
+    <td class="drop-zone"></td>
+    <td class="drop-zone"></td>
+    <td class="drop-zone"></td>
+  </tr>
+</table>
+
+<script>
+  const items = document.querySelectorAll('.drag-item');
+  const zones = document.querySelectorAll('.drop-zone');
+
+  items.forEach(item => {
+    item.addEventListener('dragstart', () => {
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', () => {
+      item.classList.remove('dragging');
+    });
+  });
+
+  zones.forEach(zone => {
+    zone.addEventListener('dragover', e => {
+      e.preventDefault();
+      const dragging = document.querySelector('.dragging');
+      zone.appendChild(dragging);
+    });
+  });
+</script>
+
+</body>
+</html>
